@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仁愛大学 健康栄養学科 オープンキャンパス体験用 食事チェックシート</title>
+<style>
+  :root{
+    --bg1:#FFFDF6; --bg2:#ECF7F1; --card:#FFFFFF; --ink:#23302C; --soft:#5C6A65; --faint:#939C97;
+    --line:#EAE7DD; --line2:#D8D4C8;
+    --ca:#E08A1E; --ca-s:#FBEFD8; --pro:#13987A; --pro-s:#DCF1EA; --vd:#E0A91C; --vd-s:#FBF1D2;
+    --fe:#D85A43; --fe-s:#FBE5DF; --base:#3E7FB6; --base-s:#E2EEF8;
+    --ok:#1E7F4F; --ok-s:#E2F3E9; --warn:#B5821F; --warn-s:#F8F0D8; --low:#C9513C; --low-s:#FAE6E1;
+    --r:20px; --r2:14px;
+    --sh:0 2px 4px rgba(35,48,44,.05), 0 10px 28px rgba(35,48,44,.07);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; color:var(--ink); padding-bottom:48px;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP","Meiryo",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px; margin:0 auto; padding:0 15px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* hero */
+  .hero{position:relative; overflow:hidden; margin:14px 0 8px; border-radius:24px; padding:22px 20px 20px;
+    background:linear-gradient(135deg,#16A084,#0E7C73 55%,#2E7CB8); color:#fff; box-shadow:var(--sh)}
+  .hero .blob{position:absolute; border-radius:50%; opacity:.16; background:#fff}
+  .hero .b1{width:150px;height:150px; top:-50px; right:-30px}
+  .hero .b2{width:90px;height:90px; bottom:-40px; left:30px; opacity:.12}
+  .hero .tag{font-size:12px; letter-spacing:.12em; font-weight:800; opacity:.92}
+  .hero h1{margin:.2em 0 .15em; font-size:clamp(20px,5vw,28px); line-height:1.25; font-weight:800}
+  .hero p{margin:0; font-size:13px; opacity:.95}
+  .hero .mascot{position:absolute; right:14px; bottom:8px; font-size:40px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+
+  /* tabs */
+  .tabs{position:sticky; top:0; z-index:30; padding:12px 0 9px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+    background:linear-gradient(180deg,var(--bg2) 72%, rgba(236,247,241,0))}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none; border:2px solid #fff; background:#fff; color:var(--soft); border-radius:999px; padding:9px 15px; font-size:14px;
+    font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 8px rgba(35,48,44,.06); transition:transform .1s}
+  .tab:active{transform:scale(.96)}
+  .tab.active{color:#fff}
+  .tab[data-k="base"].active{background:var(--base)} .tab[data-k="ca"].active{background:var(--ca)}
+  .tab[data-k="pro"].active{background:var(--pro)} .tab[data-k="vd"].active{background:var(--vd)}
+  .tab[data-k="fe"].active{background:var(--fe)} .tab[data-k="sum"].active{background:#5B4B8A}
+
+  .pane{display:none; background:var(--card); border-radius:var(--r); box-shadow:var(--sh); margin:4px 0 0; padding:20px; animation:pop .18s ease}
+  .pane.show{display:block}
+  @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .ph{display:flex; align-items:center; gap:12px; margin-bottom:4px}
+  .ph .ic{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:24px}
+  .base .ph .ic{background:var(--base-s)} .ca .ph .ic{background:var(--ca-s)} .pro .ph .ic{background:var(--pro-s)}
+  .vd .ph .ic{background:var(--vd-s)} .fe .ph .ic{background:var(--fe-s)} .sum .ph .ic{background:#EBE6F5}
+  .ph h2{margin:0; font-size:19px; font-weight:800; line-height:1.2}
+  .ph .sub{font-size:12.5px; color:var(--soft); margin-top:2px}
+  .src{font-size:11px; color:var(--faint); margin:12px 0 0; line-height:1.55}
+
+  /* questions */
+  .q{padding:14px 0; border-top:1px dashed var(--line)}
+  .q:first-of-type{border-top:none}
+  .q-head{display:flex; gap:9px; align-items:baseline; margin-bottom:9px}
+  .q-n{flex:none; font-weight:800; font-size:12px; min-width:1.6em; height:1.6em; border-radius:8px; display:grid; place-items:center; color:#fff}
+  .ca .q-n{background:var(--ca)} .pro .q-n{background:var(--pro)} .vd .q-n{background:var(--vd)} .fe .q-n{background:var(--fe)}
+  .q-text{font-weight:700; font-size:15px}
+  .q-hint{display:block; font-weight:400; font-size:11.5px; color:var(--faint); margin-top:2px}
+  .opts{display:flex; flex-wrap:wrap; gap:8px; padding-left:calc(1.6em + 9px)}
+  .opt{border:2px solid var(--line2); background:#fff; color:var(--ink); border-radius:999px; padding:8px 14px; font-size:14px;
+    font-weight:600; cursor:pointer; min-height:42px; transition:transform .08s,background .12s,border-color .12s,color .12s}
+  .opt:active{transform:scale(.96)}
+  .ca .opt[aria-pressed=true]{background:var(--ca); border-color:var(--ca); color:#fff}
+  .pro .opt[aria-pressed=true]{background:var(--pro); border-color:var(--pro); color:#fff}
+  .vd .opt[aria-pressed=true]{background:var(--vd); border-color:var(--vd); color:#fff}
+  .fe .opt[aria-pressed=true]{background:var(--fe); border-color:var(--fe); color:#fff}
+  .opt .pt{font-size:10.5px; opacity:.65; margin-left:5px}
+  .opt[aria-pressed=true] .pt{opacity:.9}
+  :focus-visible{outline:3px solid rgba(46,124,184,.35); outline-offset:2px}
+
+  /* basic / measured */
+  .grp{margin:14px 0}
+  .grp .gt{font-size:13px; font-weight:800; margin-bottom:9px; display:flex; align-items:center; gap:7px}
+  .grp .gt .pill{font-size:10px; font-weight:800; padding:2px 9px; border-radius:999px}
+  .pill.req{background:var(--fe-s); color:var(--low)} .pill.opt{background:#EEF2EF; color:var(--soft)}
+  .flds{display:flex; gap:12px 14px; flex-wrap:wrap}
+  .fld{display:flex; flex-direction:column; gap:5px}
+  .fld label{font-size:12px; font-weight:700; color:var(--soft)}
+  input[type=number],select{border:2px solid var(--line2); border-radius:10px; padding:10px 12px; font-size:16px; width:128px; font-family:inherit; background:#fff}
+  .seg{display:flex; gap:7px; flex-wrap:wrap}
+  .seg button{border:2px solid var(--line2); background:#fff; border-radius:999px; padding:9px 16px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; color:var(--ink)}
+  .seg button:active{transform:scale(.96)}
+  .base .seg button[aria-pressed=true]{background:var(--base); border-color:var(--base); color:#fff}
+  .fe .seg button[aria-pressed=true]{background:var(--fe); border-color:var(--fe); color:#fff}
+  .mininote{font-size:11.5px; color:var(--soft); background:#F4F7F5; border-radius:10px; padding:8px 11px; margin-top:7px; line-height:1.5}
+
+  /* result */
+  .result{margin-top:18px; border-radius:var(--r2); padding:16px; border:1.5px solid var(--line)}
+  .ca .result{background:var(--ca-s)} .pro .result{background:var(--pro-s)} .vd .result{background:var(--vd-s)} .fe .result{background:var(--fe-s)}
+  .result .top{display:flex; align-items:center; gap:14px}
+  .stamp{flex:none; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:800; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .stamp.ok{color:var(--ok)} .stamp.warn{color:var(--warn)} .stamp.low{color:var(--low)} .stamp.na{color:var(--faint); font-size:22px}
+  .result .v{font-size:clamp(26px,7vw,38px); font-weight:800; line-height:1; letter-spacing:-.01em}
+  .ca .result .v{color:var(--ca)} .vd .result .v{color:var(--vd)} .fe .result .v{color:var(--fe)} .pro .result .v{color:var(--pro)}
+  .result .u{font-size:14px; font-weight:800; color:var(--soft); margin-left:5px}
+  .result .jt{font-weight:800; font-size:15px; margin-top:2px}
+  .jt.ok{color:var(--ok)} .jt.warn{color:var(--warn)} .jt.low{color:var(--low)} .jt.na{color:var(--faint)}
+  .bar{position:relative; height:12px; border-radius:999px; background:#fff; margin:13px 0 4px; overflow:hidden; border:1px solid var(--line)}
+  .bar .fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; width:0; transition:width .35s ease}
+  .fill.ok{background:var(--ok)} .fill.warn{background:var(--warn)} .fill.low{background:var(--low)} .fill.na{background:#D9D9D9}
+  .bar .mark{position:absolute; top:-3px; bottom:-3px; width:2px; background:#33403D}
+  .barlab{display:flex; justify-content:space-between; font-size:10.5px; color:var(--soft); font-weight:700}
+  .result .cmt{font-size:13.5px; margin-top:11px; color:var(--ink)}
+
+  /* advice bubbles */
+  .advice{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+  .bub{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1.5px solid var(--line); border-left:5px solid var(--pro); border-radius:12px; padding:12px 14px}
+  .bub .e{flex:none; font-size:22px; line-height:1.2}
+  .bub .t{font-size:13.5px; line-height:1.55}
+
+  /* summary */
+  .srow{display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line)}
+  .srow:first-of-type{border-top:none}
+  .srow .se{flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:18px; background:#F2F5F3}
+  .srow .sl{font-weight:800; font-size:14px; flex:1}
+  .srow .sv{font-weight:800; font-variant-numeric:tabular-nums; text-align:right; font-size:14px}
+  .mvals{background:#F4F7F5; border-radius:12px; padding:12px 14px; margin-top:14px; font-size:13px; line-height:1.7}
+  .mvals b{color:var(--base)}
+
+  .sechead{font-size:15px; font-weight:800; margin:20px 0 8px; display:flex; align-items:center; gap:8px}
+
+  /* caution */
+  .caution{margin-top:8px; border:2px solid #F0C9AE; border-radius:var(--r2); overflow:hidden; background:#FFF8F2}
+  .caution .ch{background:#E98A4B; color:#fff; padding:10px 14px; font-size:13.5px; font-weight:800; display:flex; align-items:center; gap:8px}
+  .caution ul{margin:0; padding:12px 16px 14px 30px; font-size:12.5px; line-height:1.65; color:var(--ink)}
+  .caution li{margin:7px 0} .caution b{color:var(--low)}
+
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .btn{border:none; border-radius:999px; padding:13px 22px; font-size:14px; font-weight:800; cursor:pointer}
+  .btn:active{transform:scale(.97)}
+  .btn.print{background:#5B4B8A; color:#fff} .btn.reset{background:#fff; border:2px solid var(--line2); color:var(--ink)}
+  .endnote{font-size:11px; color:var(--faint); margin-top:16px; line-height:1.6; text-align:center}
+
+  @media (max-width:560px){ .opts,.flds{padding-left:0} .flds{gap:10px} input[type=number]{width:112px} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+  @media print{ .tabs,.actions,.hero .mascot{display:none!important} .pane{display:block!important; box-shadow:none; border:1px solid #ddd; page-break-inside:avoid} .hero{color:#000; background:#fff!important; border:1px solid #ccc} body{padding:0; background:#fff} *{-webkit-print-color-adjust:exact!important; print-color-adjust:exact!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <div class="tag">仁愛大学 健康栄養学科</div>
+    <h1>オープンキャンパス体験用<br>食事チェックシート 🍱</h1>
+    <p>食事のクセを5つのテーマでチェック！タブを順番にタップしてね</p>
+    <span class="mascot">🥗</span>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-k="base">📏 きほん・計測</button>
+    <button class="tab" data-k="ca">🥛 カルシウム</button>
+    <button class="tab" data-k="pro">🍖 たんぱく質</button>
+    <button class="tab" data-k="vd">☀️ ビタミンD</button>
+    <button class="tab" data-k="fe">🩸 鉄</button>
+    <button class="tab" data-k="sum">📋 けっか</button>
+  </div>
+
+  <!-- BASIC + MEASURED -->
+  <section class="pane base show" data-k="base">
+    <div class="ph"><span class="ic">📏</span><div><h2>きほん情報・計測きろく</h2><div class="sub">最初に入力してね（計測値はわかる人だけでOK）</div></div></div>
+
+    <div class="grp">
+      <div class="gt">きほん情報 <span class="pill req">たんぱく質チェックに必要</span></div>
+      <div class="flds">
+        <div class="fld"><label>性別</label><div class="seg" id="bSex"><button type=button data-s=m aria-pressed=false>男子</button><button type=button data-s=f aria-pressed=false>女子</button></div></div>
+        <div class="fld"><label>年齢</label><input type=number id=bAge inputmode=numeric placeholder=歳></div>
+        <div class="fld"><label>身長 (cm)</label><input type=number id=bHt inputmode=decimal></div>
+        <div class="fld"><label>体重 (kg)</label><input type=number id=bWt inputmode=decimal></div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="gt">計測きろく <span class="pill opt">任意（InBody・骨量計・血液）</span></div>
+      <div class="flds">
+        <div class="fld"><label>体脂肪率 (%)</label><input type=number id=mFat inputmode=decimal min=1 max=60></div>
+        <div class="fld"><label>四肢骨格筋量 ASM (kg)</label><input type=number id=mMus inputmode=decimal min=5 max=45></div>
+        <div class="fld"><label>骨密度 対YAM (%)</label><input type=number id=mBone inputmode=decimal min=40 max=160></div>
+        <div class="fld"><label>ヘモグロビン (g/dL)</label><input type=number id=mHb inputmode=decimal min=3 max=20></div>
+      </div>
+      <div class="mininote">🌱 体脂肪・筋肉量は<b>成長期で大きく変わります</b>。数値で「良い・悪い」を決めつけないでね。<br>💪 <b>四肢骨格筋量(ASM)</b>は腕・脚の筋肉量です。InBodyの「部位別筋肉量」で両腕＋両脚の合計、またはASM表示値を入力してね。全身筋肉量とは別物です。SMI＝ASM÷身長²を計算し、AWGS 2025の目安に照らします（測定法はBIA=InBody固定）。<br>🦴 骨密度は<b>対YAM（若年成人平均比, %）</b>の数値を入力してね。骨粗鬆症診断基準の区分（80%以上=正常／70〜80%=骨量減少／70%未満=骨粗鬆症域）と比較します。<br>🩸 ヘモグロビンはWHO基準で目安判定しますが、確定診断は医療機関で。これらは体験用の記録で、診断ではありません。</div>
+      <div class="mininote" style="border-left:4px solid var(--warn);background:var(--warn-s)">⚠️ <b>SMI判定</b>：AWGS 2025のカットオフは<b>50歳以上が対象</b>です。若年者には適用対象の基準がないため<b>参考値</b>として表示します（低め＝異常ではありません）。<br>⚠️ <b>骨密度</b>：対YAMの区分は<b>DXA（腰椎・大腿骨）</b>を前提とした骨粗鬆症診断基準です。<b>超音波骨量計（ビーナスX等の踵骨測定）はスクリーニング用</b>で、DXAとは測定原理が異なり確定診断には使えません。ここでの比較は<b>参考</b>で、確定診断は医療機関のDXAで行ってください。</div>
+    </div>
+    <p class="src">記入した計測値は「けっか」タブに記録され、簡単なアドバイスに反映されます。身長・体重・性別・年齢はたんぱく質チェック（Pro55+）の計算に使います。</p>
+  </section>
+
+  <!-- CALCIUM -->
+  <section class="pane ca" data-k="ca">
+    <div class="ph"><span class="ic">🥛</span><div><h2>カルシウム（骨をつくる）</h2><div class="sub">点数合計 ×40 ＝ 推定カルシウム量（mg/日）</div></div></div>
+    <div id="caList"></div>
+    <div class="result"><div class="top"><span class="stamp na" id="caStamp">…</span><div><span class="v num" id="caVal">—</span><span class="u">mg/日</span><div class="jt na" id="caJt">回答してね</div></div></div>
+      <div class="bar"><span class="fill na" id="caFill"></span><span class="mark" id="caMark" style="display:none"></span></div>
+      <div class="barlab"><span>0</span><span>めやす 800mg</span></div>
+      <div class="cmt" id="caCmt">10問に答えると、1日にとれているカルシウム量のめやすが出ます。</div></div>
+    <p class="src">出典：石井光一・上西一弘, Osteoporosis Japan 13(2):497–502, 2005／骨粗鬆症財団。対象：成人。</p>
+  </section>
+
+  <!-- PROTEIN -->
+  <section class="pane pro" data-k="pro">
+    <div class="ph"><span class="ic">🍖</span><div><h2>たんぱく質（筋肉をつくる）</h2><div class="sub">9つの食べ物の頻度から「不足の可能性」を計算</div></div></div>
+    <div class="mininote" style="margin-bottom:6px">※「きほん情報」（性別・年齢・身長・体重）も使います。先にそちらを入力してね。</div>
+    <div id="proList"></div>
+    <div class="result"><div class="top"><span class="stamp na" id="proStamp">…</span><div><span class="v num" id="proVal">—</span><span class="u">不足の可能性</span><div class="jt na" id="proJt">回答してね</div></div></div>
+      <div class="bar"><span class="fill na" id="proFill"></span><span class="mark" id="proMark" style="left:20%"></span></div>
+      <div class="barlab"><span>0%</span><span>注意ライン 20%</span><span>100%</span></div>
+      <div class="cmt" id="proCmt">きほん情報＋9品をすべて答えると、確率が出ます。</div></div>
+    <p class="src">出典：横山ら, J Nutr Sci 2026;15:e4（doi:10.1017/jns.2025.10066, CC BY-NC-ND）本文Table 2の係数・切片を実装。P＝1/(1+exp(−(−6.155＋0.048·年齢＋0.836·女性＋0.071·補正体重＋Σ食品係数)))、カットオフ≥0.2。対象：65歳以上の日本人（高校生は対象外＝めやす）。</p>
+  </section>
+
+  <!-- VITAMIN D -->
+  <section class="pane vd" data-k="vd">
+    <div class="ph"><span class="ic">☀️</span><div><h2>ビタミンD（日光＋魚）</h2><div class="sub">合計点（最大54点）／ 31点以上で不足の可能性が高い</div></div></div>
+    <div id="vdList"></div>
+    <div class="result"><div class="top"><span class="stamp na" id="vdStamp">…</span><div><span class="v num" id="vdVal">—</span><span class="u">/ 54点</span><div class="jt na" id="vdJt">回答してね</div></div></div>
+      <div class="bar"><span class="fill na" id="vdFill"></span><span class="mark" id="vdMark" style="left:57.4%"></span></div>
+      <div class="barlab"><span>0</span><span>注意ライン 31</span><span>54</span></div>
+      <div class="cmt" id="vdCmt">7問に答えると、ビタミンD不足の可能性がわかります。</div></div>
+    <p class="src">出典：桒原晶子ほか, VDDQ-J（J Bone Miner Metab 2019）／Vitamins 93(7):296–298。対象：19〜70歳成人。状態は日光（皮膚での合成）が主で、正確には血中25(OH)D。Q6文言はOCR整文。</p>
+  </section>
+
+  <!-- IRON -->
+  <section class="pane fe" data-k="fe">
+    <div class="ph"><span class="ic">🩸</span><div><h2>鉄（貧血を防ぐ）</h2><div class="sub">点数合計 ÷2 ＝ 推定鉄量（mg/日）</div></div></div>
+    <div class="grp" style="margin-top:6px"><div class="gt">あなたの区分を選んでね</div>
+      <div class="seg" id="feGrp">
+        <button data-g="m_e" aria-pressed=false>男子 小学(5年〜)</button>
+        <button data-g="m_jh" aria-pressed=false>男子 中・高</button>
+        <button data-g="f_no" aria-pressed=false>女子 月経なし</button>
+        <button data-g="f_yes" aria-pressed=false>女子 月経あり</button>
+      </div>
+      <div class="mininote">※女子は学年ではなく<b>月経の有無</b>で選んでね。月経が始まると鉄が多く必要になります。まだの人は「月経なし」を選んでね。</div>
+    </div>
+    <div id="feList"></div>
+    <div class="result"><div class="top"><span class="stamp na" id="feStamp">…</span><div><span class="v num" id="feVal">—</span><span class="u">mg/日</span><div class="jt na" id="feJt">区分と項目を選んでね</div></div></div>
+      <div class="bar"><span class="fill na" id="feFill"></span><span class="mark" id="feMark" style="display:none"></span></div>
+      <div class="barlab"><span>0</span><span id="feTargetLab">めやす</span></div>
+      <div class="cmt" id="feCmt">区分を選び、11問に答えると、鉄のめやす量が出ます。</div></div>
+    <p class="src">出典（スケール）：Okabe S, et al. Validity and Reliability of the Child and Adolescent Version of the Iron Intake Scale (CIIS) as an Educational Tool. J Prim Care Community Health. 2024;15:21501319241259410. doi:10.1177/21501319241259410（郡山女子大学, CC BY-NC）。成人版RIISを小中高生向けに改訂し妥当化（BDHQ-15yと r=.52、Cronbach's α=.718、再現性 r=.67）。1点＝鉄0.5mg。<br>判定帯（めやす量）はCIIS原著の妥当化対象外で、日本人の食事摂取基準の推奨量にもとづく参考値です。女子の月経あり区分は鉄需要が高く、目安も高く設定しています。</p>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="pane sum" data-k="sum">
+    <div class="ph"><span class="ic">📋</span><div><h2>けっか＆アドバイス</h2><div class="sub">5つの結果・計測値・ワンポイントをまとめて表示</div></div></div>
+
+    <div class="srow"><span class="se">🥛</span><span class="sl">カルシウム</span><span class="sv" id="sCa">—</span></div>
+    <div class="srow"><span class="se">🍖</span><span class="sl">たんぱく質</span><span class="sv" id="sPro">—</span></div>
+    <div class="srow"><span class="se">☀️</span><span class="sl">ビタミンD</span><span class="sv" id="sVd">—</span></div>
+    <div class="srow"><span class="se">🩸</span><span class="sl">鉄</span><span class="sv" id="sFe">—</span></div>
+
+    <div class="mvals" id="mvals">計測値：未入力</div>
+
+    <div class="sechead">💡 あなたへのワンポイント</div>
+    <div class="advice" id="adviceBox"><div class="bub"><span class="e">🍽️</span><span class="t">各タブに答えると、ここにアドバイスが出ます。</span></div></div>
+
+    <div class="sechead">⚠️ 読むときの注意（だいじ）</div>
+    <div class="caution"><div class="ch">⚠️ 結果を見る前に、必ず読んでね</div><ul>
+      <li>これは<b>体験用の食事チェック</b>です。<b>病気を診断するものではありません。</b></li>
+      <li>簡単な質問でざっくり推定するだけなので、<b>正確な摂取量や体の状態を測るものではありません。</b>結果は「だいたいの傾向」として見てください。</li>
+      <li>成長期は体も数値も大きく変わり、<b>個人差がとても大きい</b>です。数値だけで良い・悪いを決めつけないでください。</li>
+      <li>5つのチェックは<b>対象年齢が違います</b>（たんぱく質・ビタミンD・カルシウムは大人向け、鉄は小中高生向け）。高校生では多くが<b>めやす</b>です。</li>
+      <li><b>体重・体脂肪・体型の数値が気になっても、極端な食事制限はしないでください。</b>成長期に体が変わるのは自然なことです。不安なときは、信頼できる大人・学校の先生・専門職（医師や管理栄養士）に相談を。</li>
+      <li>骨密度・ヘモグロビンの簡易測定は<b>目安</b>です。正しくは医療機関の検査が必要です。低めの値や気になる体調（立ちくらみ・強い疲れなど）があれば医療機関へ。</li>
+      <li>食物アレルギーや持病がある人は、無理に食品を増やさず、主治医や管理栄養士に相談してください。</li>
+      <li>このシートは食と栄養に興味をもってもらうための体験用です。心配なことは一人で抱えず、まわりの大人に話してね。</li>
+    </ul></div>
+
+    <div class="actions">
+      <button class="btn print" id="btnPrint" type="button">🖨 けっかを印刷</button>
+      <button class="btn reset" id="btnReset" type="button">↺ さいしょから</button>
+    </div>
+    <div class="endnote">仁愛大学 健康栄養学科 オープンキャンパス体験用 食事チェックシート<br>監修済みの体験用ツールです（生成AIではありません）／一般的な健康情報であり診断ではありません</div>
+  </section>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const CA=[
+ {t:"牛乳を毎日どのくらい飲む？",h:"コップ1杯160ml",o:[["ほとんど飲まない",0],["月1〜2回",0.5],["週1〜2回",1],["週3〜4回",2],["ほぼ毎日",4]]},
+ {t:"ヨーグルトをよく食べる？",h:"1個100g",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["毎日2個",4]]},
+ {t:"チーズなど乳製品・スキムミルクは？",h:"チーズ1切20g等",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["2種類以上毎日",4]]},
+ {t:"大豆・納豆などの豆類は？",h:"納豆1パック等",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["2種類以上毎日",4]]},
+ {t:"豆腐・がんも・厚揚げなどの大豆製品は？",h:"豆腐1/4丁等",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["2種類以上毎日",4]]},
+ {t:"ほうれん草・小松菜などの青菜は？",h:"お浸し小鉢1杯",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["2種類以上毎日",4]]},
+ {t:"海藻類（わかめ・ひじき・のり）は？",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2]]},
+ {t:"骨ごと食べる魚（ししゃも・丸干し）は？",h:"2尾",o:[["ほとんど食べない",0],["月1〜2回",0.5],["週1〜2回",1],["週3〜4回",2],["ほぼ毎日",4]]},
+ {t:"しらす干し・干しエビなどの小魚は？",h:"1つかみ",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["ほぼ毎日",2],["2種類以上毎日",4]]},
+ {t:"1日3食、きちんと食べる？",o:[["きちんと1日3食",3],["欠食が多い",2],["1日1〜2食",1]]},
+];
+const PRO_FREQ=["週1回以下","週2〜3回","週4〜6回","1日1回以上"];
+const PRO_FOODS=["ご飯","パン","麺類","肉","魚","卵","大豆・大豆製品","緑黄色野菜","その他の野菜"];
+const PRO_COEF=[
+ [0,-1.242,-0.960,-1.216],[0,-0.062,-0.250,-0.023],[0,0.120,-0.057,0.428],
+ [0,-0.651,-0.730,-0.309],[0,-0.539,-0.792,-0.930],[0,-0.173,-0.337,-0.526],
+ [0,-0.245,-0.258,-0.522],[0,-0.140,-0.214,-0.436],[0,-0.059,-0.160,0.032],
+];
+const PRO_B0=-6.155, PRO_B_AGE=0.048, PRO_B_SEXF=0.836, PRO_B_BW=0.071, PRO_CUT=0.2;
+const VDDQ=[
+ {t:"あなたの年齢は？",o:[["50歳以上",0],["40〜50歳未満",0],["40歳未満",5]]},
+ {t:"あなたの性別は？",o:[["男性",0],["女性",8]]},
+ {t:"今の季節は？",o:[["春（4〜6月）",4],["夏（7〜9月）",0],["秋（10〜12月）",4],["冬（1〜3月）",7]]},
+ {t:"運動（スポーツ）をどれくらいする？",o:[["全くしない",7],["月1〜2回",5],["週1回",0],["週2回以上",0]]},
+ {t:"この12か月の「日焼け」と「日焼け止め」は？",h:"日焼け＝肌が黒くなること",o:[["日焼けあり・止め無し",0],["日焼けあり・止め使用",2],["日焼け無し・止め無し",2],["日焼け無し・止め使用",9]]},
+ {t:"この3か月、肌が出る服装で日光を浴びた頻度は？",o:[["いつも（毎日）",0],["たいてい（5〜6日/週）",0],["ときどき（3〜4日/週）",0],["まれに（1〜2日/週）",6],["全くなし（1日未満/週）",9]]},
+ {t:"ビタミンDの多い魚の頻度は？",h:"さけ・いわし・さんま・カレイ・ウナギ・ニシン・ししゃも・かわはぎ",o:[["週に2回以上",0],["週に2回未満",9]]},
+];
+const CIIS=[
+ {t:"ご飯・パン・うどん・そうめん・ラーメンなどの主食",o:[["ほとんど食べない",0],["2日に1回",0.5],["1日1回",1],["1日2回",2],["1日3回以上",4]]},
+ {t:"玄米・そば・スパゲッティー",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["1日1回",2],["1日2回以上",4]]},
+ {t:"緑の濃い野菜の炒め物・青菜のおひたし",h:"小鉢1杯",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["1日1回",2],["1日2回以上",4]]},
+ {t:"生野菜（サラダなど）",h:"両手大の皿1杯",o:[["ほとんど食べない",0],["週3〜4回",0.5],["1日1回",1],["1日2回",2],["1日3回以上",4]]},
+ {t:"煮物に入っている野菜",h:"小鉢1杯",o:[["ほとんど食べない",0],["週3〜4回",0.5],["1日1回",1],["1日2回",2],["1日3回以上",4]]},
+ {t:"切り干し大根・高野豆腐などの乾物",h:"小鉢1杯",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["1日1回",2],["1日2回以上",4]]},
+ {t:"貝類・青魚（さんま・さば・いわし）",h:"焼き魚1人前・缶詰1缶等",o:[["ほとんど食べない",0],["月2〜3回",0.5],["週1〜2回",1],["週3〜4回",2],["1日1回以上",4]]},
+ {t:"豚・牛・鶏もも肉などの赤みの肉",h:"しょうが焼き2〜3枚",o:[["ほとんど食べない",0],["月2〜3回",0.5],["週1〜2回",1],["週3〜4回",2],["1日1回以上",4]]},
+ {t:"レバー",h:"ニラレバ1食分",o:[["ほとんど食べない",0],["2か月に1回",0.5],["月1回",1],["月2〜3回",2],["週1回以上",4]]},
+ {t:"卵・納豆・豆腐などの豆製品",h:"卵1個・納豆1パック等",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["1日1回",2],["1日2回以上",4]]},
+ {t:"あんこ・ごま・ココア・チョコレート",o:[["ほとんど食べない",0],["週1〜2回",0.5],["週3〜4回",1],["1日1回",2],["1日2回以上",4]]},
+];
+const FE_BAND={ m_e:[7.0,8.5], m_jh:[8.0,10.0], f_no:[8.5,10.5], f_yes:[10.0,12.0] };
+
+const st={ basic:{sex:null}, ca:{}, pro:{}, vd:{}, fe:{}, feGrp:null };
+const $=id=>document.getElementById(id);
+const numv=id=>{const e=$(id); const v=e?parseFloat(e.value):NaN; return isFinite(v)?v:null;};
+
+/* ===== RENDER QUESTIONS ===== */
+function scoredList(el,data,store){
+  data.forEach((q,i)=>{
+    const w=document.createElement('div'); w.className='q';
+    w.innerHTML=`<div class="q-head"><span class="q-n num">${i+1}</span><span class="q-text">${q.t}${q.h?`<span class="q-hint">${q.h}</span>`:''}</span></div>`;
+    const o=document.createElement('div'); o.className='opts';
+    q.o.forEach(([lab,pt])=>{
+      const b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('aria-pressed','false');
+      b.innerHTML=`${lab}<span class="pt num">${pt}</span>`;
+      b.onclick=()=>{ store[i]=pt; o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); update(); };
+      o.appendChild(b);
+    });
+    w.appendChild(o); el.appendChild(w);
+  });
+}
+scoredList($('caList'),CA,st.ca);
+scoredList($('vdList'),VDDQ,st.vd);
+scoredList($('feList'),CIIS,st.fe);
+// Pro55 foods (no points shown)
+PRO_FOODS.forEach((f,i)=>{
+  const el=$('proList'); const w=document.createElement('div'); w.className='q';
+  w.innerHTML=`<div class="q-head"><span class="q-n num">${i+1}</span><span class="q-text">${f}<span class="q-hint">この1か月の頻度</span></span></div>`;
+  const o=document.createElement('div'); o.className='opts';
+  PRO_FREQ.forEach((lab,j)=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('aria-pressed','false'); b.textContent=lab;
+    b.onclick=()=>{ st.pro[i]=j; o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); update(); }; o.appendChild(b); });
+  w.appendChild(o); el.appendChild(w);
+});
+// basic + measured inputs
+$('bSex').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('bSex').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st.basic.sex=b.dataset.s;update();});
+['bAge','bHt','bWt','mFat','mMus','mHb','mBone'].forEach(id=>$(id).addEventListener('input',update));
+$('feGrp').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('feGrp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st.feGrp=b.dataset.g;update();});
+
+/* ===== SCORING ===== */
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const cnt=o=>Object.keys(o).length;
+
+function caResult(){ const s=sum(st.ca), mg=Math.round(s*40), any=cnt(st.ca)>0, full=cnt(st.ca)>=CA.length;
+  let cls,t; if(s>=20){cls='ok';t='バッチリ！';}else if(s>=16){cls='warn';t='あと少し';}else if(s>=11){cls='warn';t='ちょい不足';}else{cls='low';t='不足ぎみ';}
+  return {any,full,mg,cls,t,frac:Math.min(mg/800,1)};
+}
+function proResult(){ const sexOK=st.basic.sex!=null, age=numv('bAge'), ht=numv('bHt'), wt=numv('bWt');
+  const basicOK=sexOK&&age>0&&ht>0&&wt>0, foodsOK=cnt(st.pro)>=PRO_FOODS.length;
+  if(!(basicOK&&foodsOK)) return {ok:false};
+  const hm=ht/100, bmi=wt/(hm*hm), cap=age>=71?27:25, floor=age>=71?22:18.5;
+  let aBW=wt; if(bmi>cap)aBW=cap*hm*hm; else if(bmi<floor)aBW=floor*hm*hm;
+  let lo=PRO_B0+PRO_B_AGE*age+(st.basic.sex==='f'?PRO_B_SEXF:0)+PRO_B_BW*aBW;
+  for(let i=0;i<PRO_FOODS.length;i++) lo+=PRO_COEF[i][st.pro[i]];
+  const p=1/(1+Math.exp(-lo)); return {ok:true,p,high:p>=PRO_CUT,cls:p>=PRO_CUT?'low':'ok',frac:Math.min(p,1)};
+}
+function vdResult(){ const s=sum(st.vd), any=cnt(st.vd)>0, full=cnt(st.vd)>=VDDQ.length, high=s>=31;
+  return {any,full,s,high,cls:high?'low':'ok',frac:Math.min(s/54,1)};
+}
+function feResult(){ const s=sum(st.fe), mg=s/2, any=cnt(st.fe)>0, full=cnt(st.fe)>=CIIS.length, g=st.feGrp;
+  let cls='na',t='区分を選ぶ',target=null; if(g){const[a,b]=FE_BAND[g]; target=b; if(mg>=b){cls='ok';t='バッチリ！';}else if(mg>=a){cls='warn';t='あと少し';}else{cls='low';t='不足ぎみ';}}
+  return {any,full,mg,cls,t,target,frac:target?Math.min(mg/target,1):0};
+}
+
+/* ===== 計測値の判定（SMI: AWGS2025 / Hb: WHO / 骨密度: 対YAM×骨粗鬆症診断基準） ===== */
+// SMI = ASM(kg) / 身長(m)^2。測定法はBIA(InBody)固定。カットオフは50歳以上が対象→若年は参考値
+const SMI_CUT={ m:{o65:7.0,y50:7.5}, f:{o65:5.7,y50:5.7} }; // AWGS2025 BIA・身長補正
+function smiResult(){
+  const asm=numv('mMus'), ht=numv('bHt'), sex=st.basic.sex, age=numv('bAge');
+  if(asm==null||ht==null||ht<=0||!sex) return null;
+  const smi=asm/Math.pow(ht/100,2);
+  const band=(age!=null&&age>=65)?'o65':'y50';
+  const cut=SMI_CUT[sex][band];
+  const low=smi<cut;
+  const applicable=(age!=null&&age>=50); // AWGS2025の対象年齢
+  return {smi:+smi.toFixed(2), cut, low, applicable, cls:low?'low':'ok'};
+}
+// WHO Hb診断基準(g/dL) Table1: 年齢・性別で非貧血閾値が異なる
+function hbResult(){
+  const hb=numv('mHb'), sex=st.basic.sex, age=numv('bAge');
+  if(hb==null) return null;
+  let non;
+  if(age!=null&&age>=5&&age<=11) non=11.5;
+  else if(age!=null&&age>=12&&age<=14) non=12.0;
+  else non=(sex==='m')?13.0:12.0;
+  let cls,t;
+  if(hb>=non){cls='ok';t='WHO基準以上';}
+  else if(hb>=11.0){cls='warn';t='やや低め（軽度貧血域）';}
+  else if(hb>=8.0){cls='low';t='低め（中等度貧血域）';}
+  else {cls='low';t='かなり低め（重度貧血域）';}
+  return {hb,non,cls,t,sexKnown:sex!=null};
+}
+// 骨密度 対YAM(%)：原発性骨粗鬆症診断基準(2012改訂,DXA前提) 80%以上=正常 / 70-80%=骨量減少 / 70%未満=骨粗鬆症域
+function boneResult(){ const y=numv('mBone'); if(y==null) return null;
+  let cls,t;
+  if(y>=80){cls='ok';t='正常域（YAM 80%以上）';}
+  else if(y>=70){cls='warn';t='骨量減少域（YAM 70〜80%）';}
+  else {cls='low';t='骨粗鬆症域（YAM 70%未満）';}
+  return {y,cls,t};
+}
+
+const STAMP={ok:'◎',warn:'○',low:'△',na:'…'};
+function setRes(pre,opts){ // opts:{show,cls,vText,jText,frac,fillCls,markPct,markShow}
+  const stamp=$(pre+'Stamp'); stamp.className='stamp '+(opts.show?opts.cls:'na'); stamp.textContent=opts.show?STAMP[opts.cls]:'…';
+  $(pre+'Val').textContent=opts.show?opts.vText:'—';
+  const jt=$(pre+'Jt'); jt.className='jt '+(opts.show?opts.cls:'na'); jt.textContent=opts.jText;
+  const fill=$(pre+'Fill'); fill.className='fill '+(opts.show?(opts.fillCls||opts.cls):'na'); fill.style.width=(opts.show?Math.round(opts.frac*100):0)+'%';
+  if(opts.markShow!==undefined){ const m=$(pre+'Mark'); if(m){ m.style.display=opts.markShow?'block':'none'; if(opts.markPct!=null)m.style.left=opts.markPct+'%'; } }
+}
+
+/* ===== ADVICE ===== */
+function buildAdvice(){
+  const tips=[], ca=caResult(), pro=proResult(), vd=vdResult(), fe=feResult(), b=st.basic;
+  if(ca.any){ tips.push(ca.cls==='ok'?['🥛','カルシウムはいい調子！牛乳・乳製品・小魚・青菜・大豆を続けよう。']
+    :['🥛','カルシウムをもう1品プラス（牛乳・ヨーグルト・小魚・小松菜・大豆）。運動と日光も骨に効く！']); }
+  if(pro.ok){ tips.push(pro.high?['🍖','毎食に主菜（肉・魚・卵・大豆）を1つ。ごはんもエネルギー源として大切。']
+    :['🍖','たんぱく質は良いペース。毎食に主菜を続けよう。']); }
+  if(vd.full){ tips.push(vd.high?['☀️','魚（さけ・さんま等）を週2回以上＋外で適度に日光を。心配なら血液検査も。']
+    :['☀️','日光と魚、いい感じ。その調子！']); }
+  if(fe.full&&st.feGrp){ tips.push((fe.cls==='low'||fe.cls==='warn')?['🩸','鉄を増やそう：赤身肉・魚・大豆・青菜＋ビタミンC（果物・野菜）。濃いお茶は食後すぐを避けると吸収UP。']
+    :['🩸','鉄もしっかりとれてる。バランス継続！']); }
+  const smi=smiResult(), hbr=hbResult(), bone=boneResult();
+  if(bone){ tips.push(bone.cls==='ok'?['🦴','骨密度は基準内。カルシウム＋ビタミンD＋運動＋日光で維持しよう。骨は10代〜20代が貯めどき。']
+    :bone.cls==='warn'?['🦴','骨密度がやや低めの判定。カルシウム・ビタミンD・運動・日光を意識し、次回測定で変化を確認しよう。心配なら医療機関へ。']
+    :['🦴','骨密度が低めの判定。自己判断せず医療機関で相談を。あわせてカルシウム・ビタミンD・運動・日光を大切に。']); }
+  if(hbr){ tips.push(hbr.cls==='ok'?['🩸','ヘモグロビンはWHO基準以上。鉄・ビタミンCのバランスを続けよう。']
+    :hbr.cls==='warn'?['🩸','ヘモグロビンがやや低め。赤身肉・魚・大豆・青菜＋ビタミンCを意識。立ちくらみ・強い疲れがあれば医療機関で確認を。']
+    :['🩸','ヘモグロビンが低めの判定。貧血の可能性があるので医療機関での確認を勧めます。食事では鉄＋ビタミンCを意識。']); }
+  if(smi){ if(!smi.applicable){ tips.push(['💪','SMIは算出できましたが、AWGS 2025の判定は50歳以上が対象です。若年のあなたには参考値。今は運動＋たんぱく質で筋肉を育てる時期です。']); }
+    else if(smi.low){ tips.push(['💪','SMIが基準を下回っています（低筋量の可能性）。たんぱく質を毎食しっかり＋レジスタンス運動を。気になれば専門職に相談を。']); }
+    else { tips.push(['💪','SMIは基準内。たんぱく質と運動の習慣を維持しよう。']); } }
+  if(numv('mFat')!=null&&smi==null) tips.push(['🌱','体は成長の途中。よく食べ・よく動き・よく眠るのが基本です。数値だけで良し悪しを決めず、変化を長い目で見よう。']);
+  tips.push(['🍽️','「主食・主菜・副菜」をそろえ、いろいろな食品を少しずつ。朝ごはんも忘れずに！']);
+  return tips;
+}
+
+/* ===== UPDATE ALL ===== */
+function update(){
+  const ca=caResult();
+  setRes('ca',{show:ca.any,cls:ca.cls,vText:ca.mg,jText:ca.any?ca.t:'回答してね',frac:ca.frac,markShow:false});
+  $('caCmt').textContent=ca.any?(ca.cls==='ok'?'1日のめやす約800mgに届いています。バッチリ！':'めやす800mgまであと少し。乳製品・小魚・青菜・大豆を1品プラス。')+(ca.full?'':'（未回答あり）'):'10問に答えると、1日にとれているカルシウム量のめやすが出ます。';
+
+  const pro=proResult();
+  setRes('pro',{show:pro.ok,cls:pro.ok?pro.cls:'na',vText:pro.ok?(pro.p*100).toFixed(0)+'%':'—',jText:pro.ok?(pro.high?'不足の可能性あり':'問題なさそう'):'回答してね',frac:pro.ok?pro.frac:0,markShow:true,markPct:20});
+  $('proCmt').textContent=pro.ok?(pro.high?`不足の可能性 ${(pro.p*100).toFixed(1)}%（注意ライン20%以上）。毎食に主菜を意識しよう。`:`不足の可能性 ${(pro.p*100).toFixed(1)}%（20%未満）。良いペースです。`):'きほん情報＋9品をすべて答えると、確率が出ます。';
+
+  const vd=vdResult();
+  setRes('vd',{show:vd.any,cls:vd.cls,vText:vd.s,jText:vd.any?(vd.full?(vd.high?'不足の可能性が高い':'問題なさそう'):'回答中'):'回答してね',frac:vd.frac,markShow:true,markPct:57.4});
+  $('vdCmt').textContent=vd.any?(vd.high?'31点以上。ビタミンD不足の可能性が高め。魚＋適度な日光を。心配なら血液検査を。':'31点未満。引き続き日光と魚を意識しよう。')+(vd.full?'':'（未回答あり）'):'7問に答えると、ビタミンD不足の可能性がわかります。';
+
+  const fe=feResult();
+  const feTarget=fe.target;
+  $('feTargetLab').textContent= feTarget?('めやす '+feTarget+'mg'):'めやす';
+  setRes('fe',{show:fe.any&&!!st.feGrp,cls:fe.cls,vText:fe.mg.toFixed(1),jText:(st.feGrp?(fe.any?fe.t:'項目を選んでね'):'区分を選んでね'),frac:fe.frac,markShow:false});
+  $('feCmt').textContent=(st.feGrp&&fe.any)?(fe.cls==='ok'?`鉄 ${fe.mg.toFixed(1)}mg/日。めやす（${feTarget}mg）に届いています！`:fe.cls==='warn'?`鉄 ${fe.mg.toFixed(1)}mg/日。めやす（${feTarget}mg）まであと少し。`:`鉄 ${fe.mg.toFixed(1)}mg/日。めやす（${feTarget}mg）に届きません。鉄の多い食品を増やそう。`)+(fe.full?'':'（未回答あり）'):'区分を選び、11問に答えると、鉄のめやす量が出ます。';
+
+  // summary
+  $('sCa').textContent = ca.any?`${ca.mg} mg/日　${STAMP[ca.cls]} ${ca.t}`+(ca.full?'':'（未完了）'):'未回答';
+  $('sPro').textContent = pro.ok?`不足の可能性 ${(pro.p*100).toFixed(0)}%　${STAMP[pro.cls]} ${pro.high?'要注意':'OK'}`:((cnt(st.pro)||st.basic.sex)?`入力中（${cnt(st.pro)}/9品）`:'未回答');
+  $('sVd').textContent = vd.any?`${vd.s}/54点　${vd.full?STAMP[vd.cls]+' '+(vd.high?'要注意':'OK'):'回答中'}`:'未回答';
+  $('sFe').textContent = (st.feGrp&&fe.any)?`${fe.mg.toFixed(1)} mg/日　${STAMP[fe.cls]} ${fe.t}`+(fe.full?'':'（未完了）'):'未回答';
+
+  // measured values + judgments
+  const fat=numv('mFat'),mus=numv('mMus'),hb=numv('mHb'),wt=numv('bWt');
+  const smi=smiResult(), hbr=hbResult(), bone=boneResult();
+  const BADGE={ok:'#1E7F4F',warn:'#B5821F',low:'#C9513C'};
+  const badge=(cls,txt)=>`<span style="display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fff;background:${BADGE[cls]}">${STAMP[cls]} ${txt}</span>`;
+  const parts=[];
+  if(wt!=null)parts.push(`体重 <b>${wt}</b>kg`);
+  if(fat!=null)parts.push(`体脂肪率 <b>${fat}</b>%`);
+  if(mus!=null){
+    if(smi){
+      const ref = smi.applicable ? '' : '<span style="color:var(--warn);font-weight:800">（参考：AWGS2025は50歳以上対象）</span>';
+      const jt = smi.applicable ? (smi.low?badge('low','低筋量の可能性'):badge('ok','基準内')) : (smi.low?badge('warn','参考値：低め'):badge('ok','参考値：基準内'));
+      parts.push(`ASM <b>${mus}</b>kg → SMI <b>${smi.smi}</b> kg/m²（BIA・カットオフ${smi.cut}）${jt} ${ref}`);
+    } else {
+      parts.push(`ASM <b>${mus}</b>kg <span style="color:var(--soft);font-size:11.5px">※SMI判定には身長・性別の入力が必要</span>`);
+    }
+  }
+  if(bone)parts.push(`骨密度 対YAM <b>${bone.y}</b>%（基準：80%以上=正常／70〜80%=骨量減少／70%未満=骨粗鬆症域）${badge(bone.cls,bone.t)} <span style="color:var(--soft);font-size:11.5px">※DXA前提の診断基準。超音波骨量計は参考</span>`);
+  if(hbr){
+    const sexNote = hbr.sexKnown ? '' : '<span style="color:var(--soft);font-size:11.5px">※性別未選択のため女性基準で判定</span>';
+    parts.push(`ヘモグロビン <b>${hbr.hb}</b> g/dL（WHO基準 ${hbr.non}以上で非貧血）${badge(hbr.cls,hbr.t)} ${sexNote}`);
+  }
+  $('mvals').innerHTML = parts.length?('計測値の記録：'+parts.join('<br>')+'<br><span style="color:var(--soft);font-size:11.5px">※これらは体験用の目安であり診断ではありません。気になる値は医療機関で確認を。数値に一喜一憂しないでね。</span>'):'計測値：未入力';
+
+  // advice
+  const box=$('adviceBox'); box.innerHTML='';
+  buildAdvice().forEach(([e,t])=>{ const d=document.createElement('div'); d.className='bub'; d.innerHTML=`<span class="e">${e}</span><span class="t">${t}</span>`; box.appendChild(d); });
+}
+
+/* ===== TABS ===== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('show'));
+  document.querySelector(`.pane[data-k="${t.dataset.k}"]`).classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('btnPrint').onclick=()=>window.print();
+$('btnReset').onclick=()=>{
+  st.basic={sex:null}; st.ca={}; st.pro={}; st.vd={}; st.fe={}; st.feGrp=null;
+  document.querySelectorAll('.opt[aria-pressed=true],.seg button[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  ['bAge','bHt','bWt','mFat','mMus','mHb','mBone'].forEach(id=>$(id).value='');
+  update();
+};
+update();
+</script>
+</body>
+</html>
